@@ -1,0 +1,82 @@
+@use '../../base/index' as *;
+
+.resume-career {
+
+  .resume-career__wrap {
+    background-color: rgb(245 245 245);
+    border-radius: 16px;
+    padding: 2.5rem;
+    text-align: center;
+  }
+  &__title {
+    font-size: inherit;
+    margin-bottom: .75rem;
+  }
+
+  &__list {
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    gap: 2rem;
+  }
+  &__item {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    column-gap: 19px;
+    background-color: hsla(0, 0%, 100%, .8);
+    border-radius: 21px;
+    padding: 20px;
+  }
+
+  &__image {
+    object-fit: cover;
+    border-radius: 16px;
+    width: 56px;
+    aspect-ratio: 1 / 1;
+    margin-bottom: .5rem;
+  }
+
+  &__desc {
+    text-align: left;
+  }
+
+  &__company{
+    font-size: 18px;
+    word-break: break-all;
+  }
+
+
+  &__tag{
+    background-color: $color-accent;
+    align-items: center;
+    border-radius: 3px;
+    display: inline-flex;
+    width: auto;
+    padding: 0 0.5rem;
+    font-size: 13px;
+    color: $color-black;
+    vertical-align: middle;
+  }
+
+  @media (min-width: 768px) {
+    &__list {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    &__item {
+      flex-direction: column;
+      align-items: center;
+    }
+    &__role {
+      padding-top: 24px;
+    }
+    &__desc {
+      text-align: center;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    &__list {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+}

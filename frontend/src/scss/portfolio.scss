@@ -1,0 +1,26 @@
+@use 'base/index' as *;
+@use 'components/portfolio/detail-info';
+@use 'components/portfolio/detail-stack';
+@use 'components/portfolio/detail-content';
+@use 'components/portfolio/detail-pagination';
+@use 'components/portfolio/detail-question';
+@use 'components/portfolio/list-header';
+@use 'components/portfolio/list-sort';
+@use 'components/portfolio/list-content';
+@use 'components/portfolio/list-pagination';
+
+#portfolioDetail, .portfolio-list__wrap {
+  max-width: 87.5rem;
+  margin: 0 auto;
+  width: 100%;
+  padding: 0 20px;
+}
+.full {
+  max-width: 100%;
+  padding: 0;
+}
+.bg-purple-gradation {
+  @include bg-purple-gradation;
+}
+
+

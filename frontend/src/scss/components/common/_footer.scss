@@ -1,0 +1,189 @@
+@use '../../base/index' as *;
+
+.common-footer {
+  margin-top: 200px;
+
+  &__animation {
+    margin-top: 2.5rem;
+    background-position: bottom;
+    height: 390px;
+    overflow: hidden;
+    position: relative;
+    &:after {
+      border-bottom: 5px solid #353535;
+      bottom: 0;
+      content: "";
+      display: block;
+      left: 0;
+      position: absolute;
+      width: 100%;
+      z-index: 5;
+    }
+  }
+  &__animation-mountain {
+    animation: right-to-left 40s infinite;
+    animation-timing-function: linear;
+    left: 0;
+    opacity: .8;
+    top: 60px;
+    z-index: 2;
+    position: absolute;
+  }
+
+  &__animation-planet {
+    animation: right-to-left 290s infinite;
+    left: -200px;
+    top: 0;
+    width: 200px;
+    z-index: 20;
+    position: absolute;
+  }
+  &__animation-tree {
+    animation: right-to-left 6s infinite;
+    animation-timing-function: linear;
+    bottom: -2px;
+    left: 0;
+    z-index: 3;
+    position: absolute;
+  }
+
+  &__animation-truck {
+    animation: driving 6s infinite;
+    animation-timing-function: linear;
+    bottom: 2px;
+    right: 25%;
+    width: 251px;
+    z-index: 4;
+    position: absolute;
+  }
+
+  &__wrap {
+    display: flex;
+    flex-direction: column;
+    //flex-direction: row;
+    padding: 55px 35px;
+    max-width: 87.5rem;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+
+
+  &__title {
+    font-size: 27px;
+    line-height: 30px;
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+
+  &__rolling {
+    &-box {
+      height: 30px;
+      //margin-bottom: -7px;
+      overflow: hidden;
+      position: relative;
+      display : inline-block;
+      width: auto;
+    }
+    &-text {
+      display: block;
+      //padding-bottom: 6px;
+      animation: rollingEng 8s cubic-bezier(0.645, 0.045, 0.355, 1) infinite
+    }
+  }
+
+
+  &__menu {
+    display: flex;
+    flex-flow: column;
+  }
+
+  &__nav {
+    display: flex;
+    flex-direction: row;
+    align-items: end;
+    justify-content: center;
+    column-gap: 1.5rem;
+  }
+
+  &__address{
+    margin-top: 1rem;
+    text-align: center;
+  }
+  &__address-email, &__address-phone{
+    line-height: 1.8rem;
+    font-weight: bold;
+    &:before {
+      content: "";
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      vertical-align: sub;
+    }
+  }
+  &__address-email:before{
+    background: url(/resources/assets/images/icon/envelope-simple.svg) no-repeat;
+    background-size: 20px;
+  }
+  &__address-phone:before{
+    background: url(/resources/assets/images/icon/phone-call.svg) no-repeat;
+    background-size: 20px;
+  }
+  &__top {
+    margin-top: 3.5rem;
+    &:after {
+      content: "";
+      background: url(/resources/assets/images/icon/top.svg) no-repeat;
+      display: inline-block;
+      width: 15px;
+      height: 16px;
+      rotate: 180deg;
+      background-size: 80%;
+    }
+  }
+  &__copyright {
+    text-align: center;
+    margin-top: 2rem;
+    font-size: 15px;
+  }
+
+  @media (min-width: 768px) {
+    &__title {
+      font-size: 57px;
+      line-height: 60px;
+      text-align: left;
+    }
+    &__rolling {
+      &-box {
+        height: 60px;
+      }
+      &-text {
+        animation: rollingTablet 8s cubic-bezier(0.645, 0.045, 0.355, 1) infinite
+      }
+    }
+    &__wrap {
+      flex-direction: row;
+    }
+
+    &__nav {
+      justify-content: right;
+    }
+
+    &__address {
+      text-align: right;
+    }
+    &__top {
+      margin-top: 1.5rem;
+      text-align: right;
+    }
+    &__copyright {
+      text-align: right;
+      margin-top: 1rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+
+  }
+}

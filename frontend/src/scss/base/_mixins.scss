@@ -1,0 +1,41 @@
+@use 'variables' as *;
+
+@mixin flex-center-column {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+@mixin keyframe ($animation_name) {
+  @keyframes #{$animation_name} {
+    @content;
+  }
+}
+
+@mixin font-eng {
+  font-family: 'Montserrat', 'SeoulNamsan', 'Noto Sans KR', sans-serif;
+}
+
+@mixin bg-purple-gradation {
+  background: linear-gradient(180deg, rgba(233, 229, 255, 1) 41.24%, #fff 86.03%);
+  // background: linear-gradient(180deg, rgb(240, 239, 229) 0, rgba(154, 233, 237, 0.4) 60.03%, #fff 86.03%);
+}
+
+@mixin font-big {
+  font-size: 28px;
+  @media (min-width: 768px) {
+    font-size: 40px;
+  }
+}
+
+@mixin btn-primary {
+  background-color: $color-button;
+  border-radius: 9999px;
+  padding: 1.25rem 2.5rem;
+  transition: all 0.5s ease;
+
+  &:hover {
+    text-decoration: none;
+    background-color: $color-button-hover;
+  }
+}

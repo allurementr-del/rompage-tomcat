@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sitemesh>
+  <mapping path="/index.jsp" decorator="/jsp/template/template.jsp"/>
+  <mapping path="/ie" decorator="/jsp/template/template.jsp"/>
+  <mapping path="/portfolio" decorator="/jsp/template/template.jsp"/>
+  <mapping path="/portfolio/*" decorator="/jsp/template/template.jsp"/>
+  <mapping path="/career" decorator="/jsp/template/template.jsp"/>
+  <mapping path="/resume" decorator="/jsp/template/template.jsp"/>
+</sitemesh>

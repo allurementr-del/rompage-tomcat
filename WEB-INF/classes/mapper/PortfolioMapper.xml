@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="rom.mapper.PortfolioMapper">
+
+    <select id="selectPortfolioList" resultType="rom.vo.beanPortfolioList">
+        SELECT
+            portfolio_id
+            ,portfolio_thumbnail
+            ,portfolio_title
+            ,start_date
+            ,end_date
+        FROM tb_portfolio
+        WHERE 1=1
+            AND view_yn = 'Y'
+        ORDER BY order_num DESC
+    </select>
+
+    <select id="selectPortfolioInfo" resultType="rom.vo.beanPortfolio">
+        SELECT
+            portfolio_id,
+            portfolio_img,
+            portfolio_title,
+            contribution,
+            portfolio_description,
+            special_note,
+            start_date,
+            end_date,
+            order_org,
+            my_role,
+            backend_stack,
+            frontend_stack,
+            db_stack,
+            ide_tool,
+            env_info
+        FROM tb_portfolio
+        WHERE 1=1
+          and portfolio_id = #{portfolioId};
+    </select>
+
+    <select id="selectPortfolioDetail" resultType="rom.vo.beanPortfolioDetail">
+        SELECT
+            detail_id,
+            detail_image,
+            detail_title,
+            detail_description
+        FROM tb_portfolio_detail
+        WHERE 1=1
+          AND portfolio_id = #{portfolioId}
+        ORDER BY detail_id;
+    </select>
+
+    <select id="selectPortfolioQuestion" resultType="rom.vo.beanPortfolioQuestion">
+        SELECT
+            question_id,
+            question,
+            answer
+        FROM tb_portfolio_question
+        WHERE 1=1
+          AND portfolio_id = #{portfolioId}
+        ORDER BY question_id;
+    </select>
+
+    <select id="selectPortfolioPrevInfo" resultType="rom.vo.beanPortfolioPageInfo">
+        SELECT portfolio_id, portfolio_title
+        FROM tb_portfolio
+        WHERE order_num > (
+            SELECT order_num FROM tb_portfolio WHERE portfolio_id = #{portfolioId}
+        )
+          AND view_yn = 'Y'
+        ORDER BY order_num ASC
+            LIMIT 1;
+    </select>
+
+    <select id="selectPortfolioNextInfo" resultType="rom.vo.beanPortfolioPageInfo">
+        SELECT portfolio_id, portfolio_title
+        FROM tb_portfolio
+        <![CDATA[
+        WHERE order_num < (
+        ]]>
+            SELECT order_num FROM tb_portfolio WHERE portfolio_id = #{portfolioId}
+        )
+          AND view_yn = 'Y'
+        ORDER BY order_num DESC
+            LIMIT 1;
+    </select>
+
+</mapper>

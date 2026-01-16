@@ -1,0 +1,52 @@
+@use '../../base/index' as *;
+
+.common-welcome-banner {
+	position: fixed;
+	top: 0;
+	display: flex;
+	z-index: 100;
+	background-color: rgb(255, 229, 148);
+	height: 40px;
+	width: 100%;
+	&.hidden {
+		display: none;
+	}
+
+	&__rolling {
+		position: relative;
+		display: flex;
+		margin: 0 auto;
+		align-items: center;
+		white-space: nowrap;
+		text-align: center;
+		color: #000;
+
+		&-txt {
+			position: absolute;
+			opacity: 0;
+			width: 100%;
+			text-align: center;
+			white-space: nowrap;
+			transition-property: opacity;
+			transition-timing-function: cubic-bezier(.4, 0, .2, 1);
+			transition-duration: .7s;
+
+			&.active {
+				position: relative;
+				opacity: 1;
+				top: 0;
+				right: 0;
+			}
+		}
+	}
+
+	&__button {
+		@include flex-center-column;
+		padding-right: 20px;
+
+		&-close {
+			width: 20px;
+			height: 20px;
+		}
+	}
+}

@@ -1,0 +1,73 @@
+@use '../../base/index' as *;
+
+.portfolio-detail-question {
+  &__wrap {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+  &__title-box {
+    grid-column: span 12;
+    text-align: center;
+  }
+  &__subtext {
+    margin-bottom: 1.25rem;
+  }
+  &__qna-box {
+    grid-column: span 12;
+  }
+  &__accordion {
+    &:first-child {
+      border-top: 1px solid rgb(154 154 154);
+    }
+  }
+  &__accordion-btn {
+    font-size: 24px;
+    padding: 1.25rem 0;
+    width: 100%;
+    text-align: left;
+    position: relative;
+    padding-right: 0.8rem;
+    &:after {
+      content: "";
+      background: url(/resources/assets/images/icon/caret-down.svg) no-repeat 100% 50%;
+      display: inline-block;
+      width: 0.8rem;
+      height: 0.8rem;
+      background-size: 0.8rem;
+      position: absolute;
+      right: 0;
+      top: 40%;
+    }
+    &.is-open:after {
+      transform: rotate(180deg);
+    }
+  }
+  &__accordion-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+    will-change: max-height;
+    border-bottom: 1px solid rgb(154 154 154);
+
+    &.is-open {
+      max-height: var(--max-height); // JS에서 계산한 값 사용
+      border-bottom: 0;
+    }
+  }
+  &__accordion-text {
+    padding-bottom: 1.25rem;
+  }
+
+  @media (min-width: 768px) {
+    &__title-box {
+      grid-column: span 5;
+      padding-right: 38px;
+      border-right: 1px solid rgb(154 154 154);
+      text-align: left;
+    }
+    &__qna-box {
+      grid-column: span 7;
+      padding-left: 38px;
+    }
+  }
+}

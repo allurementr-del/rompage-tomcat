@@ -1,0 +1,57 @@
+.resume-stack {
+  background-color: rgb(245 245 245);
+  &__wrap{
+    max-width: 87.5rem;
+    margin: 0 auto;
+    width: 100%;
+    padding: 100px 20px;
+  }
+  &__title{
+    font-size: inherit;
+    text-align: center;
+    padding-bottom: 3rem;
+  }
+  &__list{
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    @media (min-width: 768px) {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+    @media (min-width: 1024px) {
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+    }
+  }
+  &__item {
+    justify-items: center;
+    background-color: hsla(0, 0%, 100%, 0.8);
+    border-radius: 21px;
+    padding: 20px;
+  }
+  &__image {
+    width: 60px;
+  }
+  &__name{
+    font-size: inherit;
+    padding: 0.5rem 0;
+  }
+  &__star {
+    display: flex;
+    justify-content: center;
+    gap: 2px;
+  }
+  &__star-on:before {
+    content: "";
+    background: url(/resources/assets/images/icon/star-aqua.svg) no-repeat;
+    display: inline-block;
+    width: 15px;
+    height: 15px;
+  }
+  &__star-off:before {
+    content: "";
+    background: url(/resources/assets/images/icon/star-aqua-blank.svg) no-repeat;
+    display: inline-block;
+    width: 15px;
+    height: 15px;
+  }
+}

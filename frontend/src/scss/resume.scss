@@ -1,0 +1,25 @@
+@use 'base/index' as *;
+@use 'components/resume/header';
+@use 'components/resume/intro';
+@use 'components/resume/profile';
+@use "components/resume/career";
+@use "components/resume/project";
+@use 'components/resume/license';
+@use 'components/resume/stack';
+@use 'components/resume/school';
+
+@import '@splidejs/splide/css';
+
+.section {
+  max-width: 87.5rem;
+  margin: 0 auto;
+  width: 100%;
+  padding: 0 20px;
+}
+.full {
+  max-width: 100%;
+  padding: 0;
+}
+.bg-purple-gradation {
+  @include bg-purple-gradation;
+}

@@ -1,0 +1,80 @@
+@use '../../base/index' as *;
+
+.home-history-section {
+	position: relative;
+	margin: 20px 0;
+
+	&__floor {
+		height: 100%;
+		position: absolute;
+		transition: transform 0.8s ease-in-out;
+		will-change: transform;
+		z-index: -1;
+	}
+	&__image {
+		overflow: hidden;
+		position: absolute;
+		border-radius: 16px;
+		width: 45%;
+		aspect-ratio: 16 / 9;
+	}
+
+	.img1 {
+		left: 7%;
+	}
+	.img2 {
+		top: 33vw;
+		right: 0;
+	}
+	.img3 {
+		bottom: 0rem;
+	}
+
+	&__floating {
+		display: grid;
+		padding-top: 200px;
+		padding-bottom: 200px;
+		padding-left: 20px;
+		padding-right: 20px;
+		z-index: 10;
+		position: relative;
+		text-align: center;
+	}
+	&__floating-box {
+		background-color: hsla(0, 0%, 100%, .8);
+		border-radius: 12px;
+		width: fit-content;
+		margin: 0 auto;
+	}
+	&__history {
+		font-size: 45px;
+		line-height: 1.7;
+	}
+	&__desc {
+		max-width: 450px;
+		margin: 0 auto;
+	}
+
+	@media (min-width: map-get($breakpoints, lg)) {
+		margin: 8rem 0;
+		&__image {
+			width: 31%;
+		}
+		&__history {
+			font-size: 85px;
+		}
+		.img1 {
+			left: 35%;
+		}
+	}
+
+	/*&__img {
+		left: 50%;
+		position: absolute;
+		top: 50%;
+		transform: translate3d(-50%, -50%, 0);
+		transition: opacity .3s ease-out;
+		width: 100%;
+		object-fit: cover;
+	}*/
+}

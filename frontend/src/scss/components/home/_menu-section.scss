@@ -1,0 +1,149 @@
+@use '../../base/index' as *;
+
+.home-menu-section {
+	&__title {
+		text-align: center;
+		padding-top: 90px;
+		padding-bottom: 28px;
+	}
+
+	&__list {
+		display: grid;
+		grid-template-columns: repeat(1, minmax(0, 1fr));
+		gap: 1.5rem;
+	}
+
+	&__item {
+		position: relative;
+		text-align: center;
+		&.active {
+			.home-menu-section__image {
+				transform: scale(1.1);
+			}
+		}
+	}
+
+	&__floating {
+		position: relative;
+	}
+	&__label {
+		display: none;
+		text-align: center;
+		position: absolute;
+		top: 0;
+		margin-top: 50px;
+		font-size: 20px;
+		font-weight: 600;
+		color: #000;
+	}
+	&__image-box {
+		overflow: hidden;
+		position: relative;
+		width: 100%;
+		border-radius: 20px;
+	}
+
+	&__image {
+		width: 100%;
+		border-radius: 20px;
+		transform: scale(1);
+		transition: all 0.6s ease-in-out;
+	}
+
+	&__hover {
+		position: absolute;
+		top: 0;
+		height: 100%;
+		border-radius: 20px;
+		display: flex;
+		align-items: center;
+		flex-direction: column;
+		transition: opacity 0.5s cubic-bezier(.4, 0, .2, 1);
+		padding: 20px;
+
+		&-title {
+			font-size: 20px;
+			margin-bottom: 0;
+		}
+
+		&-btn {
+			padding: 1rem;
+			background-color: rgb(249 107 113/0.9);
+			border-radius: 9999px;
+			display: inline-block;
+			transition-duration: .15s;
+			transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+			transition-timing-function: cubic-bezier(.4, 0, .2, 1);
+			font-weight: 600;
+
+			&:hover {
+				background-color: rgb(245 71 85/1);
+			}
+		}
+
+		&-desc {
+			margin-top: 5px;
+		}
+
+		&:focus-within {
+			opacity: 1;
+		}
+	}
+
+	&__buttons {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		row-gap: 0.5em;
+		margin-top: auto;
+	}
+
+	&__link {
+		&:hover, &:focus {
+			.home-menu-section__image {
+				transform: scale(1.2);
+			}
+		}
+	}
+
+	@media (min-width: map-get($breakpoints, sm)) {
+		&__list {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+
+	@media (min-width: map-get($breakpoints, xl)) {
+		&__label {
+			display: block;
+		}
+		&__list {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+		}
+		&__hover {
+			opacity: 0;
+			justify-content: center;
+			background: #fff;
+			background-color: hsla(0, 0%, 100%, .8);
+
+			&-title {
+				font-size: 30px;
+			}
+		}
+		&__buttons {
+			margin-top: 20px;
+		}
+		&__link {
+			&:hover, &:focus {
+
+				.home-menu-section__hover {
+					opacity: 1;
+				}
+
+				.home-menu-section__label {
+					opacity: 0;
+				}
+			}
+		}
+	}
+
+}

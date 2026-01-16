@@ -1,0 +1,73 @@
+@use '../../base/index' as *;
+
+.resume-intro {
+	&__wrap {
+		position: relative;
+		overflow: hidden;
+		padding: 180px 0;
+	}
+
+	&__floor {
+		position: absolute;
+		transition: transform 0.8s ease-in-out;
+		will-change: transform;
+		top: 10%;
+		z-index: -1;
+	}
+
+	&__svg{
+		width: 100%;
+	}
+
+	&__floating {
+		display: grid;
+		text-align: center;
+	}
+	&__title {
+		@include font-big;
+		line-height: 1.2em;
+		color: $color-black;
+		font-weight: 600;
+
+		&-smile {
+			width: 28px;
+			display: inline-block;
+		}
+	}
+
+	&__desc {
+		margin-top: 10px;
+	}
+
+	&__rolling {
+		display: flex;
+		justify-content: center;
+		gap: 0.8rem;
+
+		&-box {
+			height: 31px;
+			overflow: hidden;
+			width: auto;
+		}
+
+		&-txt {
+			display: block;
+			padding-bottom: 6px;
+			animation: rollingM 8s cubic-bezier(0.645, 0.045, 0.355, 1) infinite
+		}
+	}
+	@media (min-width: 768px) {
+		&__rolling {
+			gap: 0.5rem;
+			&-box {
+				height: 43px;
+			}
+			&-txt {
+				animation: rolling 8s cubic-bezier(0.645, 0.045, 0.355, 1) infinite
+			}
+		}
+		&__floor {
+			top: -14vw;
+		}
+	}
+}

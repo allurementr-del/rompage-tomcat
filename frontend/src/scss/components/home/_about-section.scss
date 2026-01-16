@@ -1,0 +1,63 @@
+@use '../../base/index' as *;
+
+.home-about-section {
+	position: relative;
+	&__title {
+		text-align: center;
+	}
+
+	&__wrap {
+		position: relative;
+		overflow: hidden;
+		padding: 180px 0;
+	}
+
+	&__floor {
+		position: absolute;
+		transition: transform 0.8s ease-in-out;
+		will-change: transform;
+		z-index: -1;
+		top: 25%;
+	}
+	&__image{
+		width: 100%;
+	}
+
+	&__floating {
+		display: grid;
+		text-align: center;
+		padding: 20px;
+	}
+
+	//&__desc {
+	//	transition: all 0.7s ease-in-out;
+	//	transform: translate(0, 100px);
+	//}
+
+	&__point {
+		background-color: rgb(255, 229, 148);
+		border-radius: 10px;
+		padding: 2px;
+		font-weight: 600;
+		&:before {
+			content: '';
+			display: inline-block;
+		}
+	}
+
+	//&.active {
+	//	.home-about-section__desc {
+	//		transform: translate(0, 0);
+	//	}
+	//}
+
+	@media (min-width: map-get($breakpoints, xl)) {
+		&__desc{
+			font-size: 1.5rem;
+		}
+		&__floor {
+			top: 0;
+		}
+	}
+
+}

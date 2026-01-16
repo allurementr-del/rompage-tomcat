@@ -1,0 +1,19 @@
+@import 'components/home/intro-banner'; //BN0001
+@import "components/home/rolling-line";//TX0003
+@import "components/home/fullstack-banner";//BN0002
+@import "components/home/menu-section";//LS0001
+@import "components/home/about-section";//TX0002
+@import "components/home/message-section"; //BN0003
+@import "components/home/history-section";
+@import "components/home/page-section";
+
+.section {
+  max-width: 87.5rem;
+  margin: 0 auto;
+  width: 100%;
+  padding: 0 20px;
+}
+.full {
+  max-width: 100%;
+  padding: 0;
+}

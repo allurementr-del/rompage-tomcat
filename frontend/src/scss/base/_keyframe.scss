@@ -1,0 +1,181 @@
+@keyframes rollingM {
+  0.0% {
+    transform: translateY(0px)
+  }
+  28% {
+    transform: translateY(0px)
+  }
+  42% {
+    transform: translateY(-40px)
+  }
+  56% {
+    transform: translateY(-40px)
+  }
+  70% {
+    transform: translateY(-78px)
+  }
+  84% {
+    transform: translateY(-78px)
+  }
+  99.9999% {
+    transform: translateY(-119px)
+  }
+  100.0% {
+    transform: translateY(-119px)
+  }
+}
+
+@keyframes rolling {
+  0.0% {
+    transform: translateY(0px)
+  }
+  28% {
+    transform: translateY(0px)
+  }
+  42% {
+    transform: translateY(-55px)
+  }
+  56% {
+    transform: translateY(-55px)
+  }
+  70% {
+    transform: translateY(-107px)
+  }
+  84% {
+    transform: translateY(-107px)
+  }
+  99.9999% {
+    transform: translateY(-162px)
+  }
+  100.0% {
+    transform: translateY(-162px)
+  }
+}
+
+@keyframes marqueeFullAnimation {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(1turn);
+  }
+}
+
+@keyframes marqueeHalfAnimation {
+  0% {
+    transform: translateY(0);
+  }
+
+  100% {
+    transform: translateY(-394px);
+  }
+}
+
+@keyframes marqueeHalfAnimationHorizontal {
+  0% {
+    transform: translateX(-540px);
+  }
+
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes wave {
+  0%, 40%, 100% {transform: translateY(0);}
+  20%{transform: translateY(-15px);}
+  60%{transform: translateY(-5px);}
+}
+
+@keyframes right-to-left {
+
+  0% {
+    transform: translateX(100vw);
+  }
+
+  100% {
+    transform: translateX(-50vw);
+  }
+}
+
+@keyframes driving {
+
+  0% {
+    transform: translateX(10px);
+  }
+  10% {
+    transform: translateX(-10px);
+  }
+  100% {
+    transform: translateX(10px);
+  }
+}
+
+@keyframes rollingEng {
+  0.0% {
+    transform: translateY(0px)
+  }
+
+  28% {
+    transform: translateY(0px)
+  }
+
+  42% {
+    transform: translateY(-30px)
+  }
+
+  56% {
+    transform: translateY(-30px)
+  }
+
+  70% {
+    transform: translateY(-60px)
+  }
+
+  84% {
+    transform: translateY(-60px)
+  }
+
+  99.9999% {
+    transform: translateY(-90px)
+  }
+
+  100.0% {
+    transform: translateY(-90px)
+  }
+}
+
+@keyframes rollingTablet {
+  0.0% {
+    transform: translateY(0px)
+  }
+
+  28% {
+    transform: translateY(0px)
+  }
+
+  42% {
+    transform: translateY(-60px)
+  }
+
+  56% {
+    transform: translateY(-60px)
+  }
+
+  70% {
+    transform: translateY(-120px)
+  }
+
+  84% {
+    transform: translateY(-120px)
+  }
+
+  99.9999% {
+    transform: translateY(-180px)
+  }
+
+  100.0% {
+    transform: translateY(-180px)
+  }
+}

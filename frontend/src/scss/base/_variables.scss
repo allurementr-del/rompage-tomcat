@@ -1,0 +1,25 @@
+$color-primary: #8484d3;
+$color-purple-hover: rgb(111 102 204);
+$color-accent: rgba(255, 229, 148, 1);
+$color-gray: rgb(154 154 154);
+$color-gray-dark: #353535;
+$color-black: #000;
+$color-white: #ffffff;
+
+$color-button: rgb(249, 107, 113); //#F96B71
+$color-button-hover: rgb(245, 71, 85);
+
+$radius-normal: 16px;
+$radius-lg: 30px;
+$radius-sm: 12px;
+
+$breakpoints: (
+  xs: 360px,
+  sm: 480px,
+  md: 640px,
+  lg: 768px,
+  xl: 1024px,
+  2xl: 1280px,
+  3xl: 1536px
+);
+

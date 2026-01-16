@@ -1,0 +1,46 @@
+@use '../../base/index' as *;
+
+.portfolio-list-header{
+  &__wrap {
+    display: grid;
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
+  &__text-box {
+    @include flex-center-column;
+    justify-content: flex-end;
+    order: 9999;
+    padding: 20px;
+    text-align: center;
+    background-color: rgb(132 132 211);
+  }
+  &__title-sub {
+    margin-bottom: 1rem;
+  }
+  &__title {
+    font-size: 24px;
+  }
+  &__image {
+    height: 75vh;
+    object-fit: cover;
+    width: 100%;
+  }
+
+  @media (min-width: 768px) {
+    &__wrap {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      height: 85vh;
+    }
+    &__text-box{
+      order: 0;
+      text-align: left;
+    }
+    &__title {
+      font-size: 45px;
+    }
+    &__image {
+      object-fit: cover;
+      height: calc(100% + 1px);
+    }
+  }
+
+}

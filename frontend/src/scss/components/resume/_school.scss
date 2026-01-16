@@ -1,0 +1,124 @@
+@use '../../base/index' as *;
+
+.resume-school {
+  &__wrap {
+    text-align: center;
+  }
+  &__title-heading{
+    margin-bottom: 3rem;
+  }
+  &__title{
+    font-size: 1.4rem;
+  }
+  &__title-tag {
+    @include font-eng;
+    &:after {
+      content: '|';
+      padding: 0 9px;
+    }
+    &:last-child:after {
+      content: '';
+      padding-right: 0;
+    }
+  }
+  &__list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    place-items: center;
+    &.active{
+      .resume-school__item {
+        animation: wave 3s ease-in-out;
+        animation-iteration-count: 1;
+        @media (min-width: 1024px) {
+          &:nth-child(2n) {
+            animation-delay: 0.50s;
+          }
+        }
+      }
+    }
+  }
+  &__item {
+    @include flex-center-column;
+    min-height: 150px;
+    width: 100%;
+    border-radius: $radius-normal;
+    grid-column: span 1;
+    height: auto;
+    //background: $color-primary;
+    background: rgba(154, 233, 237, 1);
+    //--primaryColor: rgba(154, 233, 237, 1);
+    //--secondaryColor: rgba(255, 229, 148, 1);
+    &:nth-child(2n) {
+      //background: $color-accent;
+      background: rgba(255, 229, 148, 1);
+    }
+    &:first-child {
+      grid-column: span 2;
+    }
+    &:hover{
+      img {
+        scale: 1.5;
+      }
+    }
+
+  }
+  &__item-image {
+    position: relative;
+    max-width: 124px;
+    margin: auto;
+    display: grid;
+    place-items: center;
+
+    img {
+      transition: scale 0.2s ease;
+      scale: 1;
+    }
+  }
+  &__item-text {
+    text-align: center;
+    max-width: 80%;
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 1.25rem;
+    overflow: hidden;
+  }
+
+  &__name{
+    font-size: inherit;
+    margin-bottom: 0;
+  }
+  &__date{
+    font-size: 0.9rem;
+  }
+
+  @media (min-width: 768px) {
+    &__list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1024px) {
+    &__item {
+      aspect-ratio: 1 / 1;
+      max-width: 256px;
+      &:first-child {
+        grid-column: auto;
+      }
+      &:hover{
+        img {
+          scale: 1.7;
+        }
+      }
+    }
+    &__list {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      padding:0 var(--grid-template-columns-padding);
+    }
+    &__item-image {
+      img {
+        scale: 1.2;
+      }
+    }
+  }
+}

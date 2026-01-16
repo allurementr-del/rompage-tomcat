@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="rom.mapper.ResumeMapper">
+
+    <select id="selectResumeProfile" resultType="rom.vo.BeanResumeProfile">
+        SELECT
+            name,
+            eng_name,
+            birth,
+            phone,
+            email,
+            resume_image,
+            resume_file
+        FROM tb_resume
+        WHERE resume_id = 1;
+    </select>
+
+    <select id="selectResumeCareer" resultType="rom.vo.BeanResumeCareer">
+        SELECT
+            work_id,
+            start_date,
+            end_date,
+            company_name,
+            company_image,
+            position,
+            role_description
+        FROM tb_resume_career
+        WHERE resume_id = 1
+        ORDER BY start_date DESC;
+    </select>
+
+    <select id="selectResumeEducation" resultType="rom.vo.BeanResumeEducation">
+        SELECT
+            start_date,
+            end_date,
+            education_title,
+            org_name,
+            education_description
+        FROM
+            tb_resume_education
+        WHERE
+            resume_id = 1
+        ORDER BY
+            start_date DESC;
+
+    </select>
+
+    <select id="selectResumeLicense" resultType="rom.vo.BeanResumeLicense">
+        SELECT
+            license_name,
+            license_image,
+            org_name,
+            get_date,
+            CASE
+                WHEN is_passed = 'Y' THEN '합격'
+                WHEN is_passed = 'N' THEN '불합격'
+                WHEN is_passed = 'R' THEN '준비 중'
+                ELSE '미정'
+                END AS is_passed_status
+        FROM
+            tb_resume_license
+        WHERE
+            resume_id = 1
+        ORDER BY
+            get_date DESC;
+
+    </select>
+
+    <select id="selectResumeStack" resultType="rom.vo.BeanResumeStack">
+        SELECT
+            stack_name,
+            stack_image,
+            proficiency
+        FROM tb_resume_stack
+        WHERE resume_id = 1;
+    </select>
+
+    <select id="selectResumeSchool" resultType="rom.vo.BeanResumeSchool">
+        SELECT
+            start_date,
+            end_date,
+            school_name,
+            school_image
+        FROM
+            tb_resume_school
+        WHERE
+            resume_id = 1
+        ORDER BY
+            start_date DESC;
+    </select>
+
+    <select id="selectResumeProject" resultType="rom.vo.BeanResumeProject">
+        SELECT
+            portfolio_id,
+            portfolio_img,
+            portfolio_title,
+            start_date,
+            end_date,
+            order_org,
+            my_role
+        FROM tb_portfolio
+        WHERE view_yn = 'Y'
+        ORDER BY
+            order_num DESC;
+    </select>
+</mapper>

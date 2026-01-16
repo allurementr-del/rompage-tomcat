@@ -1,0 +1,43 @@
+@use '../../base/index' as *;
+
+.common-error {
+	transition: opacity .4s ease-in-out;
+	opacity: 1;
+
+	&__floor-image {
+		object-fit: cover;
+		width: 100%;
+		height: 100vh;
+	}
+
+	&__floating {
+		position: absolute;
+		display: flex;
+		flex-flow: column wrap;
+		justify-content: center;
+		height: 100vh;
+		top: 0;
+		text-align: center;
+	}
+
+	&__title {
+		@include font-big;
+		line-height: 1.2em;
+		color: $color-black;
+		font-weight: 600;
+	}
+
+	&__btn-wrap {
+		display: flex;
+		justify-content: center;
+		margin-top: 10px;
+	}
+
+
+
+	@media (min-width: 768px) {
+
+	}
+
+
+}

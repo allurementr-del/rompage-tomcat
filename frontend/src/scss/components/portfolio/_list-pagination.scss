@@ -1,0 +1,106 @@
+@use '../../base/index' as *;
+
+.portfolio-list-pagination {
+  text-align: center;
+  margin: 20px 0;
+
+  &__wrap{
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 10px;
+    justify-content: center;
+    align-items: center;
+  }
+  &__button {
+    width: 3rem;
+    height: 3rem;
+    color: $color-button;
+    border: 1px solid $color-button;
+    border-radius: 12px;
+
+    &:disabled {
+      border-color: #ddd;
+      cursor: default;
+      &:hover{
+        background-color: #fff;
+      }
+    }
+
+
+    &.first {
+      background: url(/resources/assets/images/icon/caret-double-left.svg) no-repeat 50% 50%;
+      background-size: 24px;
+      &:not(:disabled):hover {
+        background: url(/resources/assets/images/icon/caret-double-left-white.svg) no-repeat 50% 50%;
+        background-size: 24px;
+        background-color: $color-button-hover;
+      }
+    }
+    &.prev {
+      background: url(/resources/assets/images/icon/caret-left.svg) no-repeat 50% 50%;
+      background-size: 24px;
+      &:not(:disabled):hover {
+        background: url(/resources/assets/images/icon/caret-left-white.svg) no-repeat 50% 50%;
+        background-size: 24px;
+        background-color: $color-button-hover;
+      }
+    }
+    &.next {
+      background: url(/resources/assets/images/icon/caret-right.svg) no-repeat 50% 50%;
+      background-size: 24px;
+      &:not(:disabled):hover {
+        background: url(/resources/assets/images/icon/caret-right-white.svg) no-repeat 50% 50%;
+        background-size: 24px;
+        background-color: $color-button-hover;
+      }
+    }
+    &.last {
+      background: url(/resources/assets/images/icon/caret-double-right.svg) no-repeat 50% 50%;
+      background-size: 24px;
+      &:not(:disabled):hover {
+        background: url(/resources/assets/images/icon/caret-double-right-white.svg) no-repeat 50% 50%;
+        background-size: 24px;
+        background-color: $color-button-hover;
+      }
+    }
+
+    &:hover {
+      color: $color-white;
+      background-color: $color-button-hover;
+    }
+  }
+
+  &__navigation-wrap {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 10px;
+    justify-content: center;
+    align-items: center;
+  }
+  &__navigation-list {
+    &.active button {
+      background: $color-button;
+      color: #fff;
+      border: 0;
+    }
+  }
+
+  &__more{
+    padding: 0 20px;
+  }
+
+  &__button-more {
+    width: 100%;
+    color: $color-button;
+    transition: 0.2s;
+    border: 1px solid $color-button;
+    border-radius: $radius-lg;
+    padding: 1.25rem 2.5rem;
+
+    &:hover {
+      background: $color-button-hover;
+      color: #fff;
+      border: 0;
+    }
+  }
+}
